@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduManage - Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span>EduManage</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+
+           
+
+        </nav>
+
+        
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+                <i class="fa-solid fa-ellipsis"></i>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="top-left">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="top-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <section class="content">
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div>
+                    <span class="banner-tag">STUDENT MANAGEMENT</span>
+                    <h1>Manage your students smarter.</h1>
+                    <p>Track student information, courses and academic records in one place.</p>
+                </div>
+
+                <div class="banner-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Students</span>
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalStudents">0</h2>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Students</span>
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                    </div>
+                    <h2 id="activeStudents">0</h2>
+                    <small>Currently enrolled</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Courses</span>
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                    </div>
+                    <h2 id="totalCourses">0</h2>
+                    <small>Unique courses</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>New Students</span>
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                    </div>
+                    <h2 id="newStudents">0</h2>
+                    <small>Latest registrations</small>
+                </div>
+
+            </div>
+
+
+            <!-- Student Directory -->
+            <section class="student-section" id="students">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Student Directory</h2>
+                        <p>Manage and organize all student records.</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="openModal()">
+                        <i class="fa-solid fa-plus"></i>
+                        Add New Student
+                    </button>
+                </div>
+
+
+                <!-- Search and Filters -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text"
+                               id="searchInput"
+                               placeholder="Search by name or email...">
+                    </div>
+
+                    <select id="courseFilter">
+                        <option value="">All Courses</option>
+                    </select>
+
+                    <button class="secondary-btn" onclick="loadStudents()">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+
+                </div>
+
+
+                <!-- Table -->
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>STUDENT</th>
+                            <th>EMAIL</th>
+                            <th>COURSE</th>
+                            <th>PHONE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="studentTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Loading students...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="studentCount">Showing 0 students</span>
+                    <span>Student Management System</span>
+                </div>
+
+            </section>
+
+            <footer>
+                © 2026 EduManage. All rights reserved.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Add / Edit Student Modal -->
+<div class="modal-overlay" id="studentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Student</h2>
+                <p>Enter the student details below.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="studentForm">
+
+            <input type="hidden" id="studentId">
+
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter email address" required>
+
+            <label>Course</label>
+            <input type="text" id="course" placeholder="e.g. Java Full Stack" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="Enter phone number" required>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" onclick="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveBtn">
+                    Save Student
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

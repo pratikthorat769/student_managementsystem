@@ -26,7 +26,7 @@ async function loadStudents() {
     `;
 
     try {
-        const response = await fetch(API_URL);
+       const response = await fetch(API_BASE);
 
         if (!response.ok) {
             throw new Error("Unable to fetch students");
@@ -209,7 +209,7 @@ document.getElementById("studentForm").addEventListener("submit", async (event) 
     try {
         // Use POST for new students and PUT for existing students
         const response = await fetch(
-            id ? `${API_URL}/${id}` : API_URL,
+            id ? `${API_BASE}/${id}` : API_BASE,
             {
                 method: id ? "PUT" : "POST",
                 headers: {
@@ -265,7 +265,7 @@ async function deleteStudent(id) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/${id}`, {
+        const response = await fetch(`${API_BASE}/${id}`, {
             method: "DELETE"
         });
 

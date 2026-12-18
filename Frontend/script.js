@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:8080/api/students";
+const API_BASE = "https://student-managementsystem-n1uq.onrender.com/student";
 
 // Store students fetched from the backend
 let students = [];

@@ -4,7 +4,6 @@ import com.student.entity.Student;
 import com.student.service.StudentService;
 
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @CrossOrigin(origins = "*")
@@ -14,30 +13,29 @@ public class StudentController {
 
     private final StudentService studentService;
 
-    // Constructor injection
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
 
-    // GET: Get all students
+    // Get All Students
     @GetMapping
     public List<Student> getAllStudents() {
         return studentService.getAllStudents();
     }
 
-    // GET: Get student by ID
+    // Get Student By ID
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Long id) {
         return studentService.getStudentById(id);
     }
 
-    // POST: Add student
+    // Add Student
     @PostMapping
     public Student addStudent(@RequestBody Student student) {
         return studentService.saveStudent(student);
     }
 
-    // PUT: Update student
+    // Update Student
     @PutMapping("/{id}")
     public Student updateStudent(
             @PathVariable Long id,
@@ -46,7 +44,7 @@ public class StudentController {
         return studentService.updateStudent(id, student);
     }
 
-    // DELETE: Delete student
+    // Delete Student
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Long id) {
 
